@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Supply Fuse & Relay ke Plate – Konsep</title>
+<style>
+:root{--bg:#f6f7f8;--fg:#1b1f24;--mut:#5b636b;--card:#fff;--bd:#d5d9dd;--ac:#1f5fbf;--acbg:#e3edfb;--wn:#b4540f;--wnbg:#fdeede;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1d1f;--fg:#ecedee;--mut:#a3a9af;--card:#26282b;--bd:#3a3d41;--ac:#8db7ff;--acbg:#2a3b57;--wn:#f0a066;--wnbg:#3d2a1a}}
+:root[data-theme="dark"]{--bg:#1c1d1f;--fg:#ecedee;--mut:#a3a9af;--card:#26282b;--bd:#3a3d41;--ac:#8db7ff;--acbg:#2a3b57;--wn:#f0a066;--wnbg:#3d2a1a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:14px 14px 0}h1{font-size:18px;margin:0 0 2px}.sub{color:var(--mut);font-size:13px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 14px;position:sticky;top:0;background:var(--bg);z-index:10;border-bottom:1px solid var(--bd)}
+nav button{font:inherit;font-size:13px;white-space:nowrap;padding:7px 13px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--fg);cursor:pointer}
+nav button.on{background:var(--acbg);color:var(--ac);border-color:var(--ac);font-weight:600}
+main{padding:14px;max-width:1180px;margin:0 auto}section{display:none}section.on{display:block}
+h2{font-size:16px;margin:0 0 10px}h3{font-size:14px;margin:0 0 4px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px 14px}
+.c ul{margin:4px 0 0;padding-left:18px;color:var(--mut)}.c li{margin:3px 0}
+.c.m{border-left:4px solid var(--wn)}.c.s{border-left:4px solid var(--ac)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.chip{background:var(--acbg);color:var(--ac);border-radius:20px;padding:4px 12px;font-size:13px}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;counter-reset:s;margin:10px 0 16px}
+.flow div{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;counter-increment:s;font-size:13px}
+.flow div:before{content:counter(s);display:inline-block;width:22px;height:22px;line-height:22px;text-align:center;border-radius:50%;background:var(--ac);color:var(--bg);font-weight:700;margin-right:6px}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{border:1px solid var(--bd);padding:7px 10px;text-align:left;vertical-align:top}th{background:var(--acbg);color:var(--ac)}
+.ph{display:flex;align-items:center;justify-content:center;text-align:center;height:110px;border:1.5px dashed var(--bd);border-radius:8px;color:var(--mut);font-size:12px;padding:6px}
+.ph.wide{grid-column:1/-1}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:8px}
+.it{text-align:center;font-size:12px;color:var(--mut)}.it img{width:100%;height:110px;object-fit:contain;background:#fff;border:1px solid var(--bd);border-radius:8px;display:block;margin-bottom:4px}
+.note{background:var(--wnbg);color:var(--wn);border-radius:8px;padding:8px 12px;font-size:13px;margin:12px 0}
+.zoom{width:100%;border:1px solid var(--bd);border-radius:10px;background:#fff;display:block}
+iframe{width:100%;height:82vh;min-height:520px;border:1px solid var(--bd);border-radius:10px;background:var(--card)}
+a{color:var(--ac)}
+
+.ic{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.il{list-style:none;padding:0!important}.il li{display:flex;gap:9px;align-items:flex-start;margin:7px 0}.il .ic{margin-top:2px}
+.m .ic{color:var(--wn)}.s .ic{color:var(--ac)}.ok{color:#1e8e3e}.no{color:#d93025}
+.hero,.sim{width:100%;height:auto;display:block;margin:0 0 14px;color:var(--fg)}
+.pn{fill:var(--card);stroke:var(--bd)}.pt{fill:var(--mut);font:600 13px system-ui,sans-serif}.bx{fill:none;stroke:var(--mut);stroke-width:1.5}.tx{fill:var(--mut);font:11px system-ui,sans-serif}
+.hero .ic,.sim .ic{stroke:currentColor;fill:none}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-2px) rotate(-6deg)}75%{transform:translateX(2px) rotate(6deg)}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(1.15)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes vib{0%,100%{transform:translateX(0)}25%{transform:translateX(-1.2px)}75%{transform:translateX(1.2px)}}
+@keyframes slide{0%,100%{transform:translateX(-3px)}50%{transform:translateX(3px)}}
+.a-shake{animation:shake .7s infinite}.a-pulse{animation:pulse 1.8s infinite}.a-bob{animation:bob 1.4s infinite}.a-spin{animation:spin 4s linear infinite}.a-vib{animation:vib .12s infinite}.a-slide{animation:slide 1.6s ease-in-out infinite}
+.hero *,.sim *{transform-box:fill-box;transform-origin:center}
+@keyframes walk{0%,8%{transform:translateX(0)}45%,55%{transform:translateX(170px)}92%,100%{transform:translateX(0)}}
+@keyframes blinkx{0%,44%{opacity:0}50%,60%{opacity:1}66%,100%{opacity:0}}
+@keyframes pl{0%,100%{transform:translateX(0)}50%{transform:translateX(44px)}}
+@keyframes nz{0%,20%,60%,100%{transform:translateY(0)}35%,45%{transform:translateY(26px)}}
+@keyframes fc{0%,24%{fill:#d93025}25%,49%{fill:#8a3b2f}50%,74%{fill:#1a73e8}75%,100%{fill:#f4c20d}}
+.walk{animation:walk 6s ease-in-out infinite}.bl{animation:blinkx 6s infinite}.plm{animation:pl 6s ease-in-out infinite}.nzm{animation:nz 3s ease-in-out infinite}.fcm{animation:fc 12s steps(1) infinite}
+@keyframes pm{0%,17%{transform:translateX(0)}25%,42%{transform:translateX(90px)}50%,67%{transform:translateX(180px)}75%,92%{transform:translateX(270px)}100%{transform:translateX(0)}}
+@keyframes n0{0%,4%,14%,100%{transform:translateY(0)}8%,10%{transform:translateY(34px)}}
+@keyframes n1{0%,29%,39%,100%{transform:translateY(0)}33%,35%{transform:translateY(34px)}}
+@keyframes n2{0%,54%,64%,100%{transform:translateY(0)}58%,60%{transform:translateY(34px)}}
+@keyframes n3{0%,79%,89%,100%{transform:translateY(0)}83%,85%{transform:translateY(34px)}}
+@keyframes s0{0%,9%{opacity:0}10%,96%{opacity:1}100%{opacity:0}}
+@keyframes s1{0%,34%{opacity:0}35%,96%{opacity:1}100%{opacity:0}}
+@keyframes s2{0%,59%{opacity:0}60%,96%{opacity:1}100%{opacity:0}}
+@keyframes s3{0%,84%{opacity:0}85%,96%{opacity:1}100%{opacity:0}}
+@keyframes dash{to{stroke-dashoffset:-12}}
+@keyframes fly{0%,30%{transform:translate(0,0) rotate(0);opacity:1}70%,100%{transform:translate(46px,-34px) rotate(200deg);opacity:0}}
+.pmv{animation:pm 16s ease-in-out infinite}.n0{animation:n0 16s infinite}.n1{animation:n1 16s infinite}.n2{animation:n2 16s infinite}.n3{animation:n3 16s infinite}
+.s0{animation:s0 16s infinite}.s1{animation:s1 16s infinite}.s2{animation:s2 16s infinite}.s3{animation:s3 16s infinite}
+.tr{stroke-dasharray:4 4;animation:dash .8s linear infinite}.fl{animation:fly 3s infinite}
+.flow div{display:flex;gap:8px;align-items:flex-start;transition:all .35s}.flow div:before{display:none}.flow div .ic{color:var(--ac);margin-top:1px}
+.flow div.act{border-color:var(--ac);background:var(--acbg);transform:translateY(-4px);box-shadow:0 4px 12px rgba(31,95,191,.22)}
+.pc{transition:transform .2s,box-shadow .2s}.pc:hover{transform:translateY(-3px);box-shadow:0 4px 12px rgba(0,0,0,.15)}.pc h3{display:flex;gap:8px;align-items:center}.pc .ic{color:var(--ac)}
+.chip b{font-size:15px;display:inline-block;min-width:1ch}
+td .ic{width:16px;height:16px;vertical-align:-3px;margin-right:4px}
+
+.sv{width:100%;height:auto;display:block;color:var(--fg);margin:0 0 10px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.btns button,.btns select{font:inherit;font-size:13px;padding:7px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--fg);cursor:pointer}
+.btns button.on{background:var(--acbg);color:var(--ac);border-color:var(--ac);font-weight:600}
+.scroll{overflow-x:auto}
+#stb td:first-child{white-space:nowrap}#stb tr.act td{background:var(--acbg);font-weight:600}#stb tr.err td{background:var(--wnbg);color:var(--wn)}
+.bit{display:inline-block;width:11px;height:11px;border-radius:50%;border:1.5px solid var(--mut)}tr.act .bit{background:#1e8e3e;border-color:#1e8e3e}tr.err .bit{background:#d93025;border-color:#d93025}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:10px 0}
+.kpi .c b{display:block;font-size:26px;color:var(--ac)}.kpi small{color:var(--mut)}
+.bar2{height:7px;border-radius:4px;background:var(--bd);overflow:hidden;margin:4px 0}.bar2 i{display:block;height:100%;width:0;background:var(--ac)}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.calc label{font-size:12px;color:var(--mut)}
+.calc input{display:block;width:100%;box-sizing:border-box;font:inherit;padding:6px 8px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--fg)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@keyframes rt{0%,3%{transform:rotate(0)}7%,14%{transform:rotate(180deg)}18%,100%{transform:rotate(0)}}.rt{animation:rt 16s infinite;animation-delay:4s}</style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3L2 21h20z"/><path d="M12 10v5M12 18v.5"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-flip" viewBox="0 0 24 24"><path d="M20 11a8 8 0 10-2.5 6"/><path d="M20 4v7h-7"/></symbol>
+<symbol id="i-bowl" viewBox="0 0 24 24"><path d="M3 9h18l-3 9H6z"/><path d="M8 5l-1 4M16 5l1 4"/></symbol>
+<symbol id="i-nozzle" viewBox="0 0 24 24"><path d="M9 3h6v6H9z"/><path d="M12 9v6M10 15h4l-2 4z"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-plc" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/></symbol>
+<symbol id="i-plate" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="1"/><path d="M7 8v8M11 8v8M15 8v8"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path d="M8 12l3 3 5-6"/></symbol>
+<symbol id="i-move" viewBox="0 0 24 24"><path d="M3 12h18M15 6l6 6-6 6"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+</defs></svg>
+<header><h1>Supply Fuse & Relay ke Plate</h1><div class="sub">Plate bergerak, nozzle tetap · 8 stasiun · PLC Mitsubishi FX5U</div></header>
+<nav id="tabs" role="tablist"></nav>
+<main>
+<section id="overview"><h2>Overview: masalah dan solusi</h2>
+<svg class="hero" viewBox="0 0 680 170" role="img" aria-label="Perbandingan proses manual dan otomatis">
+<rect class="pn" x="4" y="4" width="326" height="162" rx="10"/><text class="pt" x="18" y="26">Sekarang: manual</text>
+<rect class="bx" x="24" y="98" width="62" height="44" rx="4"/><rect x="32" y="106" width="16" height="12" fill="#d93025"/><rect x="62" y="106" width="16" height="12" fill="#8a3b2f"/><rect x="32" y="124" width="16" height="12" fill="#1a73e8"/><rect x="62" y="124" width="16" height="12" fill="#f4c20d"/>
+<rect class="bx" x="210" y="114" width="104" height="28" rx="3"/><rect x="220" y="120" width="16" height="16" class="bx"/><rect x="246" y="120" width="16" height="16" class="bx"/><rect x="272" y="120" width="16" height="16" class="bx"/>
+<g class="walk" color="#b4540f"><circle cx="100" cy="76" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M88 108c0-14 6-20 12-20s12 6 12 20" fill="none" stroke="currentColor" stroke-width="2"/><rect x="108" y="92" width="10" height="7" fill="#d93025"/></g>
+<g class="bl" color="#d93025"><use class="ic" href="#i-x" x="266" y="84" width="26" height="26" stroke-width="2.6"/></g><text class="tx bl" x="206" y="100" fill="#d93025">salah slot / warna</text>
+<use class="ic a-pulse" href="#i-clock" x="290" y="10" width="24" height="24" color="#b4540f"/>
+<rect class="pn" x="350" y="4" width="326" height="162" rx="10"/><text class="pt" x="364" y="26">Usulan: otomatis</text>
+<use class="ic a-vib" href="#i-bowl" x="372" y="40" width="34" height="34" color="#1f5fbf"/><path class="tr" d="M406 66h60v18" fill="none" stroke="currentColor" stroke-width="1.6" color="#1f5fbf"/>
+<g class="nzm"><rect x="458" y="78" width="16" height="30" rx="2" class="bx"/><rect class="fcm" x="461" y="108" width="10" height="8"/></g>
+<g class="plm"><rect class="bx" x="410" y="134" width="130" height="24" rx="3"/><rect class="bx" x="422" y="139" width="16" height="14"/><rect class="bx" x="452" y="139" width="16" height="14"/><rect class="bx" x="482" y="139" width="16" height="14"/></g>
+<use class="ic a-pulse" href="#i-eye" x="570" y="64" width="26" height="26" color="#1e8e3e"/><text class="tx" x="556" y="104">cek orientasi</text>
+<use class="ic a-pulse" href="#i-check" x="636" y="10" width="26" height="26" color="#1e8e3e" stroke-width="2.6"/></svg>
+<div class="g">
+<div class="c m"><h3>Masalah</h3><ul class="il">
+<li><svg class="ic a-shake"><use href="#i-warn"/></svg><span>Fuse (4 warna) dan relay Omron (4 tipe) dipasang ke plate yang punya 4 model, sehingga variasi slot banyak.</span></li>
+<li><svg class="ic a-spin"><use href="#i-flip"/></svg><span>Peletakan manual rawan salah warna, salah slot, dan fuse terbalik (cetakan rating harus di atas).</span></li>
+<li><svg class="ic a-bob"><use href="#i-user"/></svg><span>Operator mengambil dari kotak stok satu per satu: melelahkan dan kecepatannya tidak konsisten.</span></li>
+<li><svg class="ic a-pulse"><use href="#i-clock"/></svg><span>Tidak ada hitungan jumlah dan deteksi kesalahan otomatis per plate.</span></li></ul></div>
+<div class="c s"><h3>Solusi</h3><ul class="il">
+<li><svg class="ic a-vib"><use href="#i-bowl"/></svg><span>8 feeder bowl dedikasi (4 fuse, 4 relay): satu tipe per feeder, tidak bisa tertukar.</span></li>
+<li><svg class="ic a-bob"><use href="#i-nozzle"/></svg><span>Plate digerakkan sumbu X–Y ke 8 nozzle vakum yang tetap, lalu nozzle menekan komponen ke slot.</span></li>
+<li><svg class="ic a-pulse"><use href="#i-eye"/></svg><span>Sensor orientasi di track fuse; jika terbalik, nozzle memutar fuse 180° saat pengambilan lalu insert.</span></li>
+<li><svg class="ic a-pulse"><use href="#i-plc"/></svg><span>PLC dan HMI: pilih model plate (1–4) dan set (1–3), alarm, counter, dan E-stop.</span></li></ul></div></div>
+<div class="chips"><span class="chip"><b class="cnt" data-n="8">8</b> stasiun = 4 fuse + 4 relay</span><span class="chip"><b class="cnt" data-n="4">4</b> model plate × <b class="cnt" data-n="3">3</b> set</span><span class="chip">Vakum + gripper lunak</span><span class="chip">PLC FX5U + HMI 7"</span></div>
+<div class="note">Teks masalah di atas adalah rumusan umum. Sesuaikan dengan kondisi lapangan Anda di file index.html.</div></section>
+
+<section id="konsep"><h2>Improvement: supply fuse dan relay otomatis ke plate</h2>
+<p class="sub">Konsep yang diajukan: plate bergerak X–Y, nozzle tetap, feeder per tipe komponen.</p>
+<div class="flow" id="flow"><div><svg class="ic "><use href="#i-plc"/></svg><span>Saat mesin nyala, isi code plate number dan jumlah looping di HMI</span></div><div><svg class="ic "><use href="#i-plate"/></svg><span>Transfer plate dari rak ke stage (swing + vakum), clamp</span></div><div><svg class="ic "><use href="#i-move"/></svg><span>Stage X–Y menuju nozzle sesuai peta slot</span></div><div><svg class="ic "><use href="#i-nozzle"/></svg><span>Nozzle ambil dari track, putar 180° bila terbalik, cek vakum, insert</span></div><div><svg class="ic "><use href="#i-check"/></svg><span>Plate selesai ke rak output, counter bertambah</span></div></div>
+<h3>Susunan 8 stasiun: F1–F4 (fuse) dan R1–R4 (relay), tampak samping</h3>
+<svg class="sv" id="st8" viewBox="0 0 680 220" role="img" aria-label="Plate bergerak di bawah delapan nozzle F1 sampai F4 dan R1 sampai R4"></svg>
+<h3 style="margin-top:16px">Gambaran perpindahan plate: masuk, pengisian X–Y, dan keluar (tampak atas)</h3>
+<p class="sub">Base plate (stage) bergerak kiri–kanan (X) dan depan–belakang (Y) ke 8 nozzle tetap. Swing arm memindahkan plate masuk dan keluar.</p>
+<svg class="sv" id="trf" viewBox="0 0 680 420" role="img" aria-label="Stage X-Y bergerak ke delapan nozzle, swing arm memindahkan plate"></svg>
+<div class="note" id="trfT" style="margin-top:0"></div>
+<div class="btns"><button type="button" class="on" id="trfP">Jeda</button><button type="button" id="trfN">Langkah berikutnya ▶</button></div>
+<p class="sub">Jika sensor rak masuk tidak mendeteksi plate kosong, arm tidak bergerak dan mesin menunggu sampai rak diisi lagi.</p>
+<p class="sub">Asumsi: posisi tengah memakai rotary 3 posisi atau stopper. Rotary 180° biasa hanya berhenti di dua ujung.</p>
+<div class="g">
+<div class="c pc"><h3><svg class="ic a-slide"><use href="#i-plate"/></svg>Plate bergerak, nozzle tetap</h3><ul><li>Nozzle dan feeder diam: lebih sederhana dan stabil.</li><li>Posisi slot ditentukan resep, bukan operator.</li></ul></div>
+<div class="c pc"><h3><svg class="ic a-vib"><use href="#i-bowl"/></svg>Feeder sesuai kebutuhan</h3><ul><li>Bowl hidup hanya saat ujung track kosong.</li><li>Mengurangi bising, aus, dan penumpukan.</li></ul></div>
+<div class="c pc"><h3><svg class="ic a-spin"><use href="#i-flip"/></svg>Cegah fuse terbalik</h3><ul><li>Sensor fiber membaca orientasi sebelum titik ambil.</li><li>Terbalik: nozzle memutar fuse 180° saat diambil, tanpa membuang fuse.</li></ul></div>
+<div class="c pc"><h3><svg class="ic a-pulse"><use href="#i-shield"/></svg>Aman dan terpantau</h3><ul><li>E-stop memutus daya motor dan 24 V valve.</li><li>Konfirmasi tiap langkah: reed, vacuum switch, alarm jam.</li></ul></div></div>
+<h3 style="margin-top:16px">Sebelum dan sesudah</h3>
+<table><tr><th></th><th>Sebelum (manual)</th><th>Sesudah (konsep)</th></tr>
+<tr><td>Pengambilan</td><td><svg class="ic no"><use href="#i-x"/></svg>Dari kotak stok oleh operator</td><td><svg class="ic ok"><use href="#i-check"/></svg>Feeder dan nozzle vakum</td></tr><tr><td>Pencegahan salah</td><td><svg class="ic no"><use href="#i-x"/></svg>Mengandalkan ketelitian</td><td><svg class="ic ok"><use href="#i-check"/></svg>Feeder per tipe, sensor orientasi, peta slot</td></tr><tr><td>Ganti model</td><td><svg class="ic no"><use href="#i-x"/></svg>Penyesuaian manual</td><td><svg class="ic ok"><use href="#i-check"/></svg>Pilih resep di HMI</td></tr><tr><td>Pencatatan</td><td><svg class="ic no"><use href="#i-x"/></svg>Tidak ada</td><td><svg class="ic ok"><use href="#i-check"/></svg>Counter dan alarm di HMI</td></tr></table></section>
+
+<section id="part"><h2>Part dan golongan part yang disusun menjadi mesin</h2>
+<div id="parts" class="g"></div></section>
+
+<section id="diagram"><h2>Diagram komponen yang digunakan</h2>
+<p class="sub">Input, kontrol, dan output beserta jumlah. Klik gambar untuk memperbesar.</p>
+<a href="foto/diagram-komponen.jpg" target="_blank" rel="noopener"><img class="zoom" src="foto/diagram-komponen.jpg" alt="Tabel komponen input, kontrol, dan output"></a></section>
+
+<section id="animasi"><h2>Animasi mesin dan kontrol</h2>
+<p class="sub">Tampilan 3D plate bergerak. <a href="animasi.html" target="_blank" rel="noopener">Buka layar penuh</a></p>
+<iframe id="fr" title="Animasi mesin" loading="lazy"></iframe></section>
+<section id="step"><h2>Simulasi step memory</h2>
+<p class="sub">Step, posisi, dan hitungan plate tetap diingat saat pause, mesin dimatikan, atau halaman ditutup. Nomor S dan register D adalah usulan, belum program final.</p>
+<div class="c"><h3>HMI: setup awal</h3><div class="calc">
+<label>Code plate number<input type="text" id="hCode" maxlength="20" autocomplete="off" placeholder="isi code plate"></label>
+<label>Jumlah looping plate<input type="number" id="hQty" min="1" max="999" step="1" placeholder="contoh: 5"></label>
+<label>Plate kosong di rak masuk (simulasi sensor)<input type="number" id="hStk" min="0" max="99" step="1" value="3"></label></div>
+<div class="btns"><button type="button" id="hAdd">Isi rak +1 plate</button><button type="button" id="hEmpty">Kosongkan rak</button></div></div>
+<div class="btns"><button type="button" id="sRun">▶ Start</button><button type="button" id="sStep">Step ▶</button>
+<select id="sSpd" aria-label="Kecepatan simulasi"><option value="0.5">x0,5</option><option value="1" selected>x1</option><option value="2">x2</option><option value="4">x4</option></select>
+<button type="button" id="bPw">Matikan mesin</button><button type="button" id="sClr">Hapus memori</button></div>
+<div class="btns"><button type="button" id="bE" style="border-color:#d93025;color:#d93025;font-weight:700">⛔ E-STOP</button><button type="button" id="bH">Reset &amp; homing</button><button type="button" id="bC">✔ Plate sudah dibersihkan operator</button></div>
+<div class="btns"><button type="button" data-f="empty">Gangguan: komponen habis</button><button type="button" data-f="vac">Gangguan: vakum gagal</button><button type="button" data-f="rev">Fuse berikutnya terbalik</button><button type="button" id="sRst">Reset alarm</button></div>
+<div class="note" id="sMsg" aria-live="polite"></div>
+<div class="chips"><span class="chip">Status: <b id="sState"></b></span><span class="chip">Step: <b id="sNow">S0</b></span><span class="chip">Stasiun: <b id="sSta">-</b></span><span class="chip">Slot: <b id="sSlot">0</b>/8</span><span class="chip">Code: <b id="sCode">-</b></span><span class="chip">Plate: <b id="sLoop">0 / -</b></span><span class="chip">Stok: <b id="sStk">3</b></span></div>
+<svg class="sv" id="m6" viewBox="0 0 680 420" role="img" aria-label="Animasi mesin sesuai step aktif"></svg>
+<div class="scroll"><table id="stb"><thead><tr><th>Bit</th><th>Step</th><th>Aksi (output)</th><th>Syarat pindah (input)</th><th>Lanjut ke</th></tr></thead><tbody></tbody></table></div>
+<h3 style="margin-top:16px">E-stop dan homing</h3>
+<div class="scroll"><table><tr><th>Urutan</th><th>Yang terjadi</th></tr>
+<tr><td>E-stop ditekan</td><td>Semua gerakan berhenti di tempat; daya motor dan 24 V valve diputus.</td></tr>
+<tr><td>E-stop dilepas, tombol Reset</td><td>Homing mulai. Mesin tidak boleh bergerak sendiri hanya karena E-stop dilepas.</td></tr>
+<tr><td>S90 → S91 → S92</td><td>Nozzle dan lift naik, swing arm ke home, lalu stage X–Y ke home.</td></tr>
+<tr><td>S93 (bila di tengah proses)</td><td>Operator membersihkan fuse plate dan komponen, lalu konfirmasi di HMI. Plate itu tidak dihitung.</td></tr></table></div>
+<h3 style="margin-top:16px">Memori yang harus latched di PLC</h3>
+<div class="scroll"><table><tr><th>Memori</th><th>Isi</th></tr>
+<tr><td>Step relay S</td><td>Step aktif (atur rentang latch di parameter FX5U)</td></tr>
+<tr><td>D110</td><td>Code plate number</td></tr><tr><td>D120 / D122</td><td>Target looping / plate selesai</td></tr><tr><td>D124</td><td>Slot terakhir terisi</td></tr></table></div>
+<div class="note">Di mesin nyata, stepper tanpa encoder absolut tidak tahu posisinya setelah listrik mati. Step boleh diingat, tetapi sumbu X–Y perlu homing ulang sebelum melanjutkan.</div></section>
+</main>
+<script>
+var T=[["overview","1. Overview"],["konsep","2. Improvement & konsep"],["part","3. Part"],["diagram","4. Diagram komponen"],["animasi","5. Animasi & kontrol"],["step","6. Step memory"]];
+var P=[
+["Komponen yang disuplai","Fuse 4 warna, relay Omron 4 tipe, plate 4 model (3 set).",[["fuse","Fuse mini: merah, maroon, kuning, biru",1],["relay-omron","Relay Omron G8HL/G8HN",1],["plate-fuse","Plate fuse (4 model)",1]]],
+["Transfer plate","Swing-arm pneumatik, lift, vakum, dan clamp.",[["transfer-swing-arm","Referensi mekanisme swing-arm"],["rotary","Rotary actuator 180°"],["silinder","Silinder pneumatik"],["solenoid-valve","Solenoid valve 3/2 dan 5/2"]]],
+["Feeder fuse dan relay","8 bowl feeder elektromagnetik dengan controller vibrasi.",[["bowl-elektromagnet","Elektromagnet bowl"],["sdvc","Controller vibrasi SDVC31-M"],["bowl-track","Bowl + track (render 3D)",1]]],
+["Nozzle dan vakum","Nozzle Z, cup vakum, pompa, dan switch.",[["pompa-vakum","Pompa vakum + pressure switch"],["vacuum-switch","Vacuum / pressure switch"],["silinder","Silinder nozzle Z"],["rotary","Rotary vane pembalik fuse 180°"]]],
+["Stage X–Y","Plate digerakkan dua sumbu.",[["stepper-driver","Stepper + driver"],["rel-linear","Rel linear + ballscrew",1]]],
+["Sensor","Posisi, orientasi, dan konfirmasi.",[["proximity","Proximity induktif M8"],["reed","Reed sensor silinder"],["photoelectric","Photoelectric"],["fiber","Fiber + amplifier"]]],
+["Kontrol dan panel","PLC, modul I/O, HMI, safety.",[["plc","PLC FX5U-64MT/ES"],["modul-io","Modul I/O FX5"],["hmi","HMI 7 inci"],["safety-relay","Safety relay G9SA-301"],["relay-interface","Relay interface 24 VDC"]]],
+["Operator dan indikator","Tombol, selector, pengaman pintu, lampu.",[["pushbutton-estop","Pushbutton + E-stop"],["selector","Selector Auto/Manual"],["door-switch","Door switch"],["tower-lamp","Tower lamp + buzzer"]]]];
+var nav=document.getElementById("tabs");
+T.forEach(function(t){var b=document.createElement("button");b.textContent=t[1];b.id="t-"+t[0];b.setAttribute("role","tab");b.onclick=function(){location.hash=t[0]};nav.appendChild(b)});
+var box=document.getElementById("parts");
+P.forEach(function(g){var d=document.createElement("div");d.className="c";d.innerHTML="<h3>"+g[0]+"</h3><div class='sub'>"+g[1]+"</div><div class='items'></div>";var it=d.lastChild;
+g[2].forEach(function(p){var e=document.createElement("div");e.className="it";var im=new Image();im.alt=p[1];im.src="foto/"+p[0]+".jpg";
+im.onerror=function(){var x=document.createElement("div");x.className="ph";x.textContent="tambah foto/"+p[0]+".jpg";im.replaceWith(x)};
+e.appendChild(im);e.appendChild(document.createTextNode(p[1]));it.appendChild(e)});box.appendChild(d)});
+function show(){var h=(location.hash||"#overview").slice(1);if(!T.some(function(t){return t[0]==h}))h="overview";
+T.forEach(function(t){document.getElementById(t[0]).classList.toggle("on",t[0]==h);document.getElementById("t-"+t[0]).classList.toggle("on",t[0]==h)});
+if(h=="animasi"){var f=document.getElementById("fr");if(!f.src)f.src="animasi.html"}window.scrollTo(0,0)}
+window.addEventListener("hashchange",show);show();
+</script><script>
+(function(){var rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function cnt(){document.querySelectorAll(".cnt").forEach(function(e){var n=+e.dataset.n;if(rm){e.textContent=n;return}var i=0;clearInterval(e._t);e.textContent=0;e._t=setInterval(function(){e.textContent=++i;if(i>=n)clearInterval(e._t)},110)})}
+var k=0,f=document.getElementById("flow").children;
+if(!rm)setInterval(function(){for(var i=0;i<f.length;i++)f[i].classList.toggle("act",i==k);k=(k+1)%f.length},1500);
+function h(){if((location.hash||"#overview")=="#overview")cnt()}
+addEventListener("hashchange",h);h()})();
+</script><script>
+(function(){
+var NS="http://www.w3.org/2000/svg";
+function el(p,t,a,tx){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(tx!=null)e.textContent=tx;p.appendChild(e);return e}
+function $(i){return document.getElementById(i)}
+function sm(u){u=Math.max(0,Math.min(1,u));return u*u*u*(u*(u*6-15)+10)}
+function mix(a,b,e){return a+(b-a)*e}
+var rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+var NM=["F1","F2","F3","F4","R1","R2","R3","R4"],COL=["#d93025","#8a3b2f","#1a73e8","#f4c20d","#37474f","#546e7a","#00897b","#6a4c93"];
+
+/* ===== 8 stasiun, tampak samping ===== */
+var g=$("st8"),noz=[],fill=[];
+el(g,"text",{class:"tx",x:184,y:14,"text-anchor":"middle"},"Feeder fuse");el(g,"text",{class:"tx",x:496,y:14,"text-anchor":"middle"},"Feeder relay");
+el(g,"line",{x1:340,y1:8,x2:340,y2:140,stroke:"currentColor","stroke-dasharray":"3 5",opacity:.4});
+NM.forEach(function(n,i){var x=67+i*78;el(g,"text",{class:"pt",x:x,y:34,"text-anchor":"middle"},n);
+el(g,"path",{d:"M"+(x-17)+" 42h34l-6 24h-22z",fill:COL[i]});el(g,"path",{class:"tr",d:"M"+x+" 66v22",stroke:"currentColor",fill:"none"});
+var z=el(g,"g",{});el(z,"rect",{class:"bx",x:x-6,y:88,width:12,height:30,rx:2});el(z,"rect",{x:x-4,y:118,width:8,height:7,fill:COL[i]});noz.push(z)});
+var sp=el(g,"g",{});el(sp,"rect",{class:"bx",x:0,y:162,width:152,height:30,rx:3});
+NM.forEach(function(n,i){el(sp,"rect",{class:"bx",x:8+i*17.5,y:169,width:13,height:16});fill.push(el(sp,"rect",{x:8+i*17.5,y:169,width:13,height:16,fill:COL[i],opacity:0}));el(sp,"text",{class:"tx",x:14.5+i*17.5,y:204,"text-anchor":"middle",style:"font-size:9px"},n)});
+function px(i){return 67+i*78-(14.5+i*17.5)}
+function draw8(t){var i=Math.floor(t/2)%8,u=(t%2)/2,from=i?px(i-1):px(0);
+sp.setAttribute("transform","translate("+mix(from,px(i),sm(u/.4))+",0)");
+var d=u<.4?0:u<.6?sm((u-.4)/.2):u<.75?1:1-sm((u-.75)/.25);noz.forEach(function(z,k){z.setAttribute("transform","translate(0,"+(k==i?d*45:0)+")")});
+fill.forEach(function(f,k){f.setAttribute("opacity",k<i||(k==i&&u>.6)?1:0)})}
+
+/* ===== mesin tampak atas (dipakai halaman 2 dan 6) ===== */
+var T={x:340,y:205},PV={x:340,y:350},R=145;
+var SX=[-33,-11,11,33];
+function nzp(i){return{x:200+40*i,y:i%2?118:62}}
+function slotOff(i){return{x:SX[i%4],y:i<4?-12:12}}
+function stagePos(i){var n=nzp(i),o=slotOff(i);return{x:n.x-o.x,y:n.y-o.y}}
+function plateG(p){var q=el(p,"g",{});el(q,"rect",{x:-48,y:-26,width:96,height:52,rx:4,fill:"#2a2d31"});q.s=[];
+for(var i=0;i<8;i++){var o=slotOff(i);q.s.push(el(q,"rect",{x:o.x-8,y:o.y-8,width:16,height:16,rx:2,fill:"#0b0c0e",stroke:"#8a939c"}))}return q}
+function paintPlate(q,n){q.s.forEach(function(r,i){r.setAttribute("fill",i<n?COL[i]:"#0b0c0e")})}
+function Machine(s){
+el(s,"rect",{class:"pn",x:4,y:4,width:672,height:412,rx:10});
+/* rel sumbu Y (tetap) */
+[205,475].forEach(function(x){el(s,"rect",{x:x-4,y:34,width:8,height:208,rx:3,fill:"#8a939c",opacity:.55})});
+el(s,"text",{class:"tx",x:484,y:236},"rel Y");
+var beam=el(s,"rect",{x:197,width:286,height:12,rx:3,fill:"#8a939c"});
+var base=el(s,"g",{});el(base,"rect",{x:-60,y:-34,width:120,height:68,rx:6,fill:"#c5ccd3",stroke:"#1f5fbf","stroke-width":2});
+var cl=el(base,"rect",{y:-18,width:6,height:36,fill:"#40474e"}),cr=el(base,"rect",{y:-18,width:6,height:36,fill:"#40474e"});
+var onStage=plateG(s);
+var rin=el(s,"rect",{class:"bx",x:135,y:314,width:120,height:72,rx:6,style:"stroke:#b4540f"}),rout=el(s,"rect",{class:"bx",x:425,y:314,width:120,height:72,rx:6,style:"stroke:#1e8e3e"});
+el(s,"text",{class:"pt",x:195,y:405,"text-anchor":"middle"},"Rak masuk");el(s,"text",{class:"pt",x:485,y:405,"text-anchor":"middle"},"Rak keluar");
+var pin=plateG(s),pout=plateG(s);
+var arm=el(s,"line",{x1:PV.x,y1:PV.y,stroke:"#8a939c","stroke-width":12,"stroke-linecap":"round",opacity:.85});
+var onArm=plateG(s),cup=el(s,"circle",{r:11,fill:"none","stroke-width":3});
+el(s,"circle",{cx:PV.x,cy:PV.y,r:19,fill:"#5b636b"});el(s,"text",{class:"tx",x:340,y:386,"text-anchor":"middle"},"Swing arm");
+var nz=NM.map(function(n,i){var p=nzp(i);var c=el(s,"circle",{cx:p.x,cy:p.y,r:12,fill:COL[i],"fill-opacity":.22,stroke:COL[i],"stroke-width":2.5});
+el(s,"text",{class:"pt",x:p.x,y:i%2?180:28,"text-anchor":"middle"},n);return c});
+var comp=el(s,"rect",{width:10,height:10,rx:2,stroke:"#fff"});
+var t1=el(s,"text",{class:"tx",x:22,y:28}),t2=el(s,"text",{class:"tx",x:22,y:46}),t3=el(s,"text",{class:"tx",x:22,y:64}),t4=el(s,"text",{class:"tx",x:22,y:82});
+function at(q,x,y,v){q.setAttribute("transform","translate("+x+","+y+")");q.style.display=v?"":"none"}
+return function(P){
+beam.setAttribute("y",P.sy-6);base.setAttribute("transform","translate("+P.sx+","+P.sy+")");
+cl.setAttribute("x",mix(-60,-54,P.cl));cr.setAttribute("x",mix(54,48,P.cl));
+var a=P.a*Math.PI/180,x=PV.x+R*Math.cos(a),y=PV.y-R*Math.sin(a);
+arm.setAttribute("x2",x);arm.setAttribute("y2",y);cup.setAttribute("cx",x);cup.setAttribute("cy",y);cup.setAttribute("stroke",P.vac?"#1e8e3e":"#1f5fbf");
+at(onStage,P.sx,P.sy,P.plate=="stage");paintPlate(onStage,P.n);
+at(onArm,x,y,P.plate=="arm");paintPlate(onArm,P.n);
+at(pin,195,350,P.stock>0||P.plate=="in");paintPlate(pin,0);
+at(pout,485,350,P.plate=="out"||P.out>0);paintPlate(pout,8);
+nz.forEach(function(c,i){var d=P.noz==i?P.down:0;c.setAttribute("r",12-5*d);c.setAttribute("fill-opacity",.22+.7*d)});
+if(P.held>=0){var n=nzp(P.held);comp.style.display="";comp.setAttribute("x",n.x-5);comp.setAttribute("y",n.y-5);comp.setAttribute("fill",COL[P.held])}else comp.style.display="none";
+t1.textContent="Stage X: "+Math.round(P.sx-T.x)+"  Y: "+Math.round(T.y-P.sy);t2.textContent="Lift arm: "+(P.lift?"turun":"naik");t3.textContent="Vakum arm: "+(P.vac?"ON":"OFF");t4.textContent="Clamp: "+(P.cl>.5?"jepit":"buka")}}
+
+/* ===== daftar step ===== */
+var S=[
+["S0","Isi code plate","HMI minta code plate number","Code plate number terisi",0,"S1"],
+["S1","Isi jumlah looping","HMI minta jumlah plate","Jumlah ≥ 1, Start, E-stop dan pintu OK",0,"S10"],
+["S10","Tunggu plate kosong","Arm diam; rak kosong: lampu kuning + buzzer","Sensor rak masuk mendeteksi plate",.2,"S20"],
+["S20","Ambil plate kosong","Arm di rak masuk, lift turun, vakum ON","Reed lift bawah, vacuum switch ON",1.2,"S21"],
+["S21","Bawa ke stage","Lift naik, arm ayun ke tengah, lift turun","Reed posisi tengah, reed lift bawah",2,"S22"],
+["S22","Clamp, arm mundur","Clamp ON, vakum OFF, arm ke rak masuk","Reed clamp, reed arm masuk",1.8,"S30"],
+["S30","Stage X–Y ke nozzle","Stepper X dan Y bergerak bersamaan","Posisi tercapai",1.1,"S31"],
+["S31","Cek komponen","Bowl feeder jalan bila ujung track kosong","Sensor komponen ada; fiber baca orientasi",.3,"S32"],
+["S32","Ambil komponen","Nozzle turun, vakum ON","Reed bawah, vacuum switch ON",.6,"S33"],
+["S33","Naik / balik 180°","Nozzle naik; putar bila fuse terbalik","Reed atas (dan reed rotary)",.5,"S34"],
+["S34","Insert ke slot","Nozzle turun","Reed bawah",.6,"S35"],
+["S35","Lepas dan naik","Vakum OFF, nozzle naik","Reed atas; counter slot +1",.5,"S30 bila slot < 8, S39 bila penuh"],
+["S39","Stage ke titik transfer","Stage X–Y kembali ke tengah","Posisi tercapai",1.4,"S40"],
+["S40","Ambil plate terisi","Arm ke stage, vakum ON, clamp buka","Vacuum switch ON, reed clamp buka",1.8,"S41"],
+["S41","Bawa ke rak keluar","Lift naik, arm ayun ke rak keluar","Reed posisi keluar, reed lift bawah",2,"S42"],
+["S42","Lepas, arm kembali","Vakum OFF, arm ke rak masuk, counter +1","Reed arm masuk",1.8,"S10 atau S43"],
+["S43","Batch selesai","Semua home","Isi data batch baru",0,"S0"]];
+
+/* posisi mesin = fungsi murni dari (step, waktu, slot): jeda dan mati listrik otomatis teringat */
+function pose(i,t,slot,stock){var d=S[i][4],u=d?Math.min(1,t/d):0;
+var P={sx:T.x,sy:T.y,a:180,cl:0,vac:0,lift:0,plate:"none",n:0,noz:-1,down:0,held:-1,stock:stock,out:0};
+if(i==3){P.lift=1;P.vac=u>.5?1:0;P.plate="in"}
+else if(i==4){P.a=mix(180,90,sm((u-.1)/.8));P.vac=1;P.lift=u>.9?1:0;P.plate="arm"}
+else if(i==5){P.plate="stage";P.cl=sm(u/.2);P.vac=u<.25?1:0;P.lift=u<.3?1:0;P.a=mix(90,180,sm((u-.3)/.7))}
+else if(i>=6&&i<=11){var to=stagePos(slot),fr=slot?stagePos(slot-1):T,e=i==6?sm(u):1;
+P.sx=mix(fr.x,to.x,e);P.sy=mix(fr.y,to.y,e);P.plate="stage";P.cl=1;P.n=slot+(i==11?1:0);P.noz=slot;
+P.down=i==8||i==10?sm(u/.8):i==9||i==11?1-sm(u/.8):0;if(i==9||i==10||(i==8&&u>.8))P.held=slot}
+else if(i==12){var f=stagePos(7),e2=sm(u);P.sx=mix(f.x,T.x,e2);P.sy=mix(f.y,T.y,e2);P.plate="stage";P.cl=1;P.n=8}
+else if(i==13){P.plate="stage";P.n=8;P.a=mix(180,90,sm(u/.7));P.lift=u>.7?1:0;P.vac=u>.8?1:0;P.cl=1-sm((u-.85)/.15)}
+else if(i==14){P.plate="arm";P.n=8;P.a=mix(90,0,sm((u-.1)/.8));P.vac=1;P.lift=u>.9?1:0}
+else if(i==15){P.plate="out";P.n=8;P.vac=u<.15?1:0;P.lift=u<.2?1:0;P.a=mix(0,180,sm((u-.25)/.75))}
+return P}
+
+/* ===== halaman 2: putar otomatis ===== */
+var m2=Machine($("trf")),D={i:3,t:0,slot:0},play=!rm;
+function nextD(){D.t=0;if(D.i==11){D.slot++;D.i=D.slot<8?6:12}else if(D.i==15){D.i=3;D.slot=0}else D.i++}
+$("trfP").textContent=play?"Jeda":"Putar";$("trfP").classList.toggle("on",play);
+$("trfP").onclick=function(){play=!play;this.textContent=play?"Jeda":"Putar";this.classList.toggle("on",play)};
+$("trfN").onclick=function(){play=false;$("trfP").textContent="Putar";$("trfP").classList.remove("on");D.t=S[D.i][4];nextD();D.t=S[D.i][4]*.999};
+function draw2(){m2(pose(D.i,D.t,D.slot,1));$("trfT").textContent=(D.i<6?"PLATE MASUK · ":D.i<13?"PENGISIAN · ":"PLATE KELUAR · ")+S[D.i][1]+(D.i>=6&&D.i<=11?" ("+NM[D.slot]+")":"")}
+
+/* ===== halaman 6: step memory ===== */
+var KEY="konsep-stepmem-v1",m6=Machine($("m6")),C,note="";
+function fresh(){return{i:0,t:0,slot:0,run:false,power:true,code:"",qty:0,done:0,stock:3,err:null,rev:false,arm:{},estop:false,need:false,hm:null}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(C))}catch(e){}}
+function load(){try{var o=JSON.parse(localStorage.getItem(KEY));if(o&&S[o.i]){var c=fresh();for(var k in c)if(k in o)c[k]=o[k];return c}}catch(e){}return null}
+var tb=document.querySelector("#stb tbody");
+S.forEach(function(r){var tr=document.createElement("tr");tr.innerHTML="<td><span class='bit'></span> "+r[0]+"</td><td>"+r[1]+"</td><td>"+r[2]+"</td><td>"+r[3]+"</td><td>"+r[5]+"</td>";tb.appendChild(tr)});
+function msg(t){note=t;$("sMsg").textContent=t}
+function midProcess(){return C.i>=3&&C.i<=15}
+/* homing: lift/nozzle naik, arm ke home, lalu stage ke home */
+var HM=[["S90","Homing 1/3: nozzle dan lift naik",.8],["S91","Homing 2/3: swing arm ke home",1.6],["S92","Homing 3/3: stage X–Y ke home",1.6]];
+function homePose(){var h=C.hm,P=JSON.parse(JSON.stringify(h.from)),u=h.p<3?h.t/HM[h.p][2]:1;
+if(h.p==0){P.down=P.down*(1-sm(u));P.lift=u<.5?P.lift:0}
+else{P.down=0;P.lift=0;P.a=h.p==1?mix(h.from.a,180,sm(u)):180;
+if(h.p>=2){var e=h.p==2?sm(u):1;P.sx=mix(h.from.sx,T.x,e);P.sy=mix(h.from.sy,T.y,e)}}
+P.stock=C.stock;return P}
+function current(){return C.hm?homePose():pose(C.i,C.t,C.slot,C.stock)}
+function homingDone(){if(C.hm.need){C.need=true;C.hm.p=3;C.run=false;msg("Homing selesai. Proses terhenti di tengah: operator bersihkan fuse plate dan komponen secara manual, lalu tekan konfirmasi.")}
+else{C.hm=null;C.run=false;msg("Homing selesai. Tekan Start untuk lanjut.")}}
+function next(){
+if(C.i==2){if(C.stock<1)return;C.stock--}
+if(C.i==7&&C.arm.empty){C.arm.empty=0;C.err="Komponen "+NM[C.slot]+" habis di ujung track.";return}
+if(C.i==8&&C.arm.vac){C.arm.vac=0;C.err="Vacuum switch nozzle tidak ON.";return}
+if(C.i==7&&C.arm.rev&&C.slot<4){C.arm.rev=0;C.rev=true;msg("Fiber: "+NM[C.slot]+" terbalik, diputar 180° di S33.")}
+if(C.i==11){C.slot++;C.rev=false;C.i=C.slot<8?6:12}
+else if(C.i==15){C.done++;C.slot=0;if(C.done>=C.qty){C.i=16;C.run=false;msg("Batch "+C.code+" selesai: "+C.done+" plate.")}else{C.i=2;msg("Plate "+C.done+"/"+C.qty+" selesai.")}}
+else C.i++;
+C.t=0}
+function advance(dt){
+if(C.hm){while(dt>1e-9&&C.hm&&C.hm.p<3){var d=Math.min(dt,HM[C.hm.p][2]-C.hm.t);C.hm.t+=d;dt-=d;if(C.hm.t>=HM[C.hm.p][2]-1e-9){C.hm.p++;C.hm.t=0;if(C.hm.p==3)homingDone()}}return}
+while(dt>1e-9&&!C.err){if(C.i<2||C.i==16)return;if(C.i==2&&C.stock<1)return;
+var e=Math.min(dt,Math.max(0,S[C.i][4]-C.t));C.t+=e;dt-=e;if(C.t>=S[C.i][4]-1e-9){next();if(C.err){msg("ALARM: "+C.err+" Posisi ditahan. Perbaiki lalu tekan Reset alarm.");return}}}}
+function paint(){
+var wait=!C.hm&&C.i==2&&C.stock<1;
+[].forEach.call(tb.children,function(tr,i){tr.className=i==C.i?(C.err||C.estop||C.hm||wait?"err":"act"):""});
+var now=C.hm?(C.hm.p<3?HM[C.hm.p][0]:"S93"):S[C.i][0];
+$("sNow").textContent=now;$("sSta").textContent=C.i>=6&&C.i<=11?NM[C.slot]:"-";$("sSlot").textContent=C.i>=12&&C.i<=15?8:C.slot;
+$("sCode").textContent=C.code||"-";$("sLoop").textContent=C.done+" / "+(C.qty||"-");$("sStk").textContent=C.stock;
+var st=!C.power?"MESIN MATI (posisi tersimpan)":C.estop?"E-STOP AKTIF":C.need?"Menunggu operator membersihkan":C.hm?(C.run?HM[C.hm.p][1]:"Homing dijeda"):C.err?"ALARM":wait&&C.run?"Menunggu plate kosong":C.run?S[C.i][1]:"Berhenti / jeda";
+$("sState").textContent=st;
+$("hCode").disabled=!C.power||C.i>0;$("hQty").disabled=!C.power||C.i>1;
+if(document.activeElement!==$("hStk"))$("hStk").value=C.stock;
+$("sRun").textContent=C.run?"⏸ Pause":"▶ Start";$("sRun").classList.toggle("on",C.run);
+$("sRun").disabled=!C.power||C.estop||C.need||!!C.err;$("sStep").disabled=$("sRun").disabled;
+$("sRst").disabled=!C.power||!C.err||C.estop;
+$("bE").disabled=!C.power;$("bE").textContent=C.estop?"Lepas E-stop":"⛔ E-STOP";
+$("bH").disabled=!C.power||C.estop||!(C.hm&&C.hm.wait);
+$("bC").disabled=!C.power||C.estop||!C.need;
+$("bPw").textContent=C.power?"Matikan mesin":"Nyalakan mesin";
+document.querySelectorAll("[data-f]").forEach(function(b){b.classList.toggle("on",!!C.arm[b.dataset.f]);b.disabled=!C.power});
+$("m6").style.opacity=C.power?1:.45;
+m6(current())}
+function setup(){
+if(C.i==0){var c=$("hCode").value.trim();if(!c){msg("Isi code plate number dulu.");return false}C.code=c;C.i=1}
+if(C.i==1){var q=Number($("hQty").value);if(!(Number.isInteger(q)&&q>=1&&q<=999)){msg("Isi jumlah looping plate (1–999).");return false}C.qty=q;C.done=0;C.i=2;C.t=0;msg("Batch "+C.code+": "+q+" plate dimulai.")}
+if(C.i==16){C.i=0;C.code="";C.qty=0;C.done=0;$("hCode").value="";$("hQty").value="";msg("Isi code plate number dan jumlah looping untuk batch baru.");return false}
+return true}
+function act(f){return function(){f();paint();save()}}
+$("sRun").onclick=act(function(){if(C.run){C.run=false;msg("Pause di "+$("sNow").textContent+". Posisi diingat.")}else if(C.hm){C.run=true;if(C.hm.wait)C.run=false,msg("Tekan Reset & homing.")}else if(setup()){C.run=true;msg("Berjalan.")}});
+$("sStep").onclick=act(function(){C.run=false;if(C.hm){if(!C.hm.wait&&C.hm.p<3)advance(HM[C.hm.p][2]-C.hm.t);return}if(C.i<2||C.i==16){setup();return}advance(Math.max(1e-6,S[C.i][4]-C.t))});
+$("sRst").onclick=act(function(){C.err=null;C.t=0;msg("Alarm direset, step "+S[C.i][0]+" diulang. Tekan Start.")});
+$("bE").onclick=act(function(){
+if(!C.estop){var from=current(),need=C.need||(C.hm?C.hm.need:midProcess());C.estop=true;C.run=false;C.need=false;C.err=null;C.hm={p:0,t:0,from:from,need:need,wait:true};msg("E-STOP: semua gerakan berhenti, daya motor dan valve diputus. Lepas E-stop untuk melanjutkan.")}
+else{C.estop=false;msg("E-stop dilepas. Tekan Reset & homing.")}});
+$("bH").onclick=act(function(){C.hm.wait=false;C.run=true;msg("Homing berjalan.")});
+$("bC").onclick=act(function(){C.need=false;C.hm=null;C.slot=0;C.rev=false;C.t=0;C.i=C.done>=C.qty?16:2;msg("Mesin bersih. Plate tadi tidak dihitung ("+C.done+"/"+C.qty+"). Tekan Start untuk lanjut.")});
+$("bPw").onclick=act(function(){if(C.power){C.power=false;C.run=false;msg("Mesin dimatikan. Step "+$("sNow").textContent+" dan posisi tersimpan.")}else{C.power=true;msg("Mesin menyala. Posisi terakhir diingat di "+$("sNow").textContent+(C.i==0&&!C.hm?". Isi code plate number.":". Periksa mesin, lalu lanjutkan."))}});
+$("sClr").onclick=act(function(){C=fresh();$("hCode").value="";$("hQty").value="";msg("Memori dihapus.")});
+$("hStk").oninput=act(function(){var v=Math.floor(Number($("hStk").value));C.stock=v>0?Math.min(99,v):0});
+$("hAdd").onclick=act(function(){C.stock=Math.min(99,C.stock+1)});
+$("hEmpty").onclick=act(function(){C.stock=0});
+document.querySelectorAll("[data-f]").forEach(function(b){b.onclick=act(function(){var f=b.dataset.f;C.arm[f]=C.arm[f]?0:1;msg(C.arm[f]?"Gangguan disiapkan, terjadi pada step terkait.":"Dibatalkan.")})});
+var old=load();C=old||fresh();C.run=false;
+$("hCode").value=C.code;$("hQty").value=C.qty||"";
+msg(old&&(C.i>0||C.hm)?"Mesin menyala lagi. Posisi terakhir diingat: "+(C.hm?"homing":S[C.i][0])+". Tekan "+(C.need?"konfirmasi pembersihan":C.hm&&C.hm.wait?"Reset & homing":"Start")+" untuk lanjut.":"Mesin menyala. Isi code plate number dan jumlah looping, lalu tekan Start.");
+paint();
+addEventListener("pagehide",save);
+
+var last=performance.now(),t8=0,sv=0;
+function loop(now){var dt=Math.min(.1,Math.max(0,(now-last)/1000));last=now;
+if($("konsep").classList.contains("on")){if(!rm)t8+=dt;draw8(rm?15.9:t8);
+if(play){D.t+=dt;if(D.t>=S[D.i][4])nextD()}draw2()}
+if($("step").classList.contains("on")&&C.run&&C.power){advance(dt*+$("sSpd").value);paint();sv+=dt;if(sv>.3){sv=0;save()}}
+requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+})();
+</script></body></html>
